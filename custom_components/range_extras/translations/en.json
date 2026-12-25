@@ -1,0 +1,5 @@
+{
+  "config": {
+    "step": { "user": { "title": "Range Extras", "description": "Adds each burner and Send to range, using the SmartThings connection you already have." } }
+  }
+}

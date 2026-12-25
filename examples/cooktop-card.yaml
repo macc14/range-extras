@@ -1,0 +1,71 @@
+# A drawing of the cooktop that lights up the burners in use.
+# Needs button-card: https://github.com/custom-cards/button-card
+#
+# The numbers in "b" say which burner sits where. They match an OS70H30G range.
+# Turn on one burner at a time on yours and change them if they differ.
+type: custom:button-card
+show_icon: false
+show_name: false
+tap_action:
+  action: none
+triggers_update:
+  - binary_sensor.range_burner_1
+  - binary_sensor.range_burner_2
+  - binary_sensor.range_burner_3
+  - binary_sensor.range_burner_4
+  - binary_sensor.range_burner_5
+styles:
+  card:
+    - background: "#1c1a19"
+    - border-radius: 22px
+    - padding: 16px
+  grid:
+    - grid-template-areas: '"hob"'
+    - grid-template-columns: minmax(0, 1fr)
+custom_fields:
+  hob: |
+    [[[
+      const b = [
+        [2, 'bl', 'Back left'], [3, 'c', 'Center'], [4, 'br', 'Back right'],
+        [1, 'fl', 'Front left'], [5, 'fr', 'Front right'],
+      ];
+      const st = n => states['binary_sensor.range_burner_' + n]?.state;
+      const on = b.filter(x => st(x[0]) === 'on').map(x => x[2]);
+      const known = b.every(x => ['on', 'off'].includes(st(x[0])));
+      const text = on.length ? 'On: ' + on.join(', ') : known ? 'All off' : 'Not reporting';
+      return '<div class="hob">' + b.map(x =>
+        '<div class="r ' + x[1] + (st(x[0]) === 'on' ? ' on' : '') + '"><i></i></div>'
+      ).join('') + '</div><div class="note">' + text + '</div>';
+    ]]]
+extra_styles: |
+  .hob {
+    display: grid;
+    grid-template: "bl c br" 1fr "fl c fr" 1fr / 1fr .62fr 1fr;
+    gap: 14px 12px;
+    aspect-ratio: 1.45;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #1b1a1a, #0d0c0c);
+    border: 1px solid rgba(255, 255, 255, .1);
+  }
+  .bl { grid-area: bl; } .br { grid-area: br; }
+  .fl { grid-area: fl; } .fr { grid-area: fr; } .c { grid-area: c; }
+  .r { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+  .r i {
+    display: block;
+    height: 100%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, .17);
+  }
+  .c i { height: 72%; aspect-ratio: .46; border-radius: 999px; }
+  .r.on i {
+    border-color: rgb(255, 140, 70);
+    background: radial-gradient(circle, rgba(255, 120, 45, .85), rgba(255, 80, 30, .28) 78%);
+    box-shadow: 0 0 26px rgba(255, 110, 40, .55);
+  }
+  .note { margin-top: 12px; text-align: center; font-size: 14px; color: #ffb070; }

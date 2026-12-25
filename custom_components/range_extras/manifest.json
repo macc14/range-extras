@@ -1,0 +1,12 @@
+{
+  "domain": "range_extras",
+  "name": "Range Extras",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["smartthings"],
+  "documentation": "https://www.home-assistant.io/integrations/smartthings",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.1"
+}
