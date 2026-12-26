@@ -104,7 +104,7 @@ pytest
 
 ## Credits
 
-Claude, Anthropic's AI assistant, helped me understand the SmartThings API.
+Claude, Anthropic's AI assistant, helped me understand the SmartThings API. And it wrote this readme, cuz i wasnt doing all that lol
 
 ## License
 
